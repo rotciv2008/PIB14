@@ -1,0 +1,19 @@
+portal-macroeconomico-colombia/
+├── index.html
+├── .gitignore
+├── assets/
+│   ├── favicon.png        <-- Coloca aquí tu archivo favicon.png
+│   └── ícono.png          <-- Coloca aquí tu archivo ícono.png
+├── css/
+│   └── main.css
+├── js/
+│   ├── portals.js
+│   ├── data-loader.js
+│   ├── charts.js
+│   └── app.js
+├── data/
+│   ├── PIBGastoConstantes.xlsx
+│   ├── entendiendo-el-pib.txt
+│   └── comentarios-pib.txt
+└── docs/
+    └── README.md

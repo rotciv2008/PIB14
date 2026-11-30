@@ -1,0 +1,25 @@
+[PIB Real Anual - Gasto]
+
+[PIB Real - Gasto - Peso Valor COP$ Clasificación Cuentas Nacionales]
+
+[PIB Real - Gasto - Peso % Clasificación Cuentas Nacionales]
+
+[PIB Real - Gasto - Variación Anual Clasificación Cuentas Nacionales]
+
+[Gasto ANUAL de consumo final de los hogares por finalidad - Miles de Millones COP]
+
+[Gasto ANUAL de consumo final de los hogares por finalidad - Peso %]
+
+[Gasto de consumo final de los hogares por durabilidad - Miles de Millones COP]
+
+[Gasto de consumo final de los hogares por durabilidad - Peso %]
+
+[Formación bruta de capital fijo - Tipo de activo - Miles de Millones COP]
+
+[Formación bruta de capital fijo - Tipo de activo - Peso %]
+
+[Comercio exterior - Bienes y servicios - Miles de Millones COP]
+
+[PIB trimestral - Miles de Millones COP]
+
+[Tasa de crecimiento anual del PIB trimestral (%)]

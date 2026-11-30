@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Macroeconómico Colombia | Inteligencia Económica (IEVV)</title>
+  <meta name="description" content="Portal Macroeconómico Colombia de Inteligencia Económica (IEVV) por Víctor Vásquez. Visualización interactiva del PIB Real enfoque Gasto anual y trimestral con cifras oficiales del DANE." />
+  <meta name="author" content="Víctor Vásquez - Inteligencia Económica (IEVV)" />
+  <link rel="canonical" href="https://rotciv2008.github.io/IEconomics/" />
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portal Macroeconómico Colombia · Inteligencia Económica (IEVV)" />
+  <meta property="og:description" content="Análisis ejecutivo del Producto Interno Bruto (PIB) Real de Colombia con datos oficiales del DANE." />
+  <meta property="og:locale" content="es_CO" />
+
+  <!-- Favicon solicitado en carpeta assets/ -->
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="css/main.css" />
+
+  <!-- Librerías externas vía CDN para lectura de Excel (.xlsx) y gráficas -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js" defer></script>
+
+  <!-- Módulos propios del portal en orden de dependencia -->
+  <script src="js/portals.js" defer></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== PANEL LATERAL IZQUIERDO ==================== -->
+    <aside class="sidebar" aria-label="Navegación de módulos macroeconómicos">
+      <div class="brand-box">
+        <div class="brand-logo-wrap">
+          <img
+            src="assets/ícono.png"
+            alt="Ícono Inteligencia Económica IEVV"
+            class="brand-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="brand-badge-fallback" style="display:none;">IEVV</div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-eyebrow">Inteligencia Económica</span>
+          <strong class="brand-title">Portal Macroeconómico Colombia</strong>
+        </div>
+      </div>
+
+      <!-- Enlace de retorno al Centro de Portales Económicos -->
+      <a
+        href="https://rotciv2008.github.io/IEconomics/"
+        class="back-portal-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ← Volver a IEconomics
+      </a>
+
+      <!-- Menú jerárquico escalable generado desde js/portals.js -->
+      <nav id="moduleNavigation" class="sidebar-nav" aria-label="Secciones del portal"></nav>
+
+      <footer class="sidebar-footer">
+        <p><strong>Fuente oficial:</strong> DANE</p>
+        <p>© Víctor Vásquez · IEVV. Todos los derechos reservados.</p>
+      </footer>
+    </aside>
+
+    <!-- ==================== PANEL PRINCIPAL DERECHO ==================== -->
+    <main class="main-area">
+      <!-- Encabezado ejecutivo con fechas de referencia y botón para mostrar/ocultar tarjetas -->
+      <header class="top-header-bar">
+        <div class="header-title-group">
+          <h1>Portal Macroeconómico Colombia · Producto Interno Bruto (PIB)</h1>
+          <div class="header-badges">
+            <span id="referencePeriodBadge" class="meta-badge">Cargando periodo...</span>
+            <span id="publicationDateBadge" class="meta-badge meta-badge-accent">Cargando actualización...</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="toggleKpiPanelBtn"
+          class="kpi-toggle-btn"
+          aria-expanded="true"
+          title="Ocultar o mostrar el panel de tarjetas trimestrales"
+        >
+          Ocultar tarjetas ▲
+        </button>
+      </header>
+
+      <!-- Bloque superior de tarjetas informativas (se oculta automáticamente al hacer scroll) -->
+      <section id="kpiSummaryPanel" class="kpi-panel-collapsible" aria-label="Indicadores trimestrales clave">
+        <div class="kpi-layout-grid">
+          <!-- Izquierda: 1 columna x 2 filas -->
+          <div class="kpi-left-col">
+            <article id="lastQuarterKpiBox" class="kpi-card kpi-card-primary neutral">
+              <div id="lastQuarterKpiTitle" class="kpi-card-title">
+                PIB Tasas de crecimiento anual serie original
+              </div>
+              <div id="lastQuarterKpiValue" class="kpi-card-value">--</div>
+              <div id="lastQuarterKpiSub" class="kpi-card-sub">Comparando con trimestres previos...</div>
+            </article>
+
+            <article class="kpi-card kpi-card-secondary">
+              <div class="kpi-card-title">
+                Promedio últimos 3 trimestres iguales PIB Tasas de crecimiento anual serie original
+              </div>
+              <div id="avgPrev3QuartersKpiValue" class="kpi-card-value">--</div>
+              <div id="avgPrev3QuartersKpiSub" class="kpi-card-sub">--</div>
+            </article>
+          </div>
+
+          <!-- Derecha: 3 columnas x 2 filas (6 tarjetas compactas) -->
+          <div id="quarterlyStrip" class="kpi-right-grid"></div>
+        </div>
+      </section>
+
+      <!-- Área dinámica donde se renderiza cada página/sección seleccionada -->
+      <section id="workspaceContent" class="workspace-content" aria-live="polite"></section>
+    </main>
+  </div>
+</body>
+</html>

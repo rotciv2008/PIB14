@@ -1,0 +1,649 @@
+/* ============================================================================
+   css/main.css
+   Hoja de estilos del Portal Macroeconómico Colombia (Inteligencia Económica).
+   - Paleta ejecutiva: fondo claro (#f3f6f9), tarjetas blancas (#ffffff),
+     barra lateral azul marino (#0f2338 / #17344f), acentos teal (#1b7884)
+     y dorado (#facc15) en el distintivo IEVV.
+   - Panel superior compacto con ocultamiento automático al hacer scroll.
+   - Gráficas apiladas verticalmente (1 por fila) con amplitud completa.
+   ============================================================================ */
+
+/* Variables globales de diseño y color */
+:root {
+  --bg-page: #f3f6f9;
+  --bg-surface: #ffffff;
+  --navy-dark: #0f2338;
+  --navy-mid: #17344f;
+  --teal-primary: #1b7884;
+  --teal-accent: #319795;
+  --gold-ievv: #facc15;
+  --border-soft: #e2e8f0;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+
+  /* Estados semánticos suaves para tarjetas de crecimiento */
+  --pos-bg: #ecfdf5;
+  --pos-border: #6ee7b7;
+  --pos-text: #065f46;
+  --neg-bg: #fef2f2;
+  --neg-border: #fca5a5;
+  --neg-text: #991b1b;
+
+  --shadow-sm: 0 1px 3px rgba(15, 35, 56, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 35, 56, 0.08);
+  --radius-md: 10px;
+  --radius-sm: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* ==================== ESTRUCTURA PRINCIPAL DE 2 COLUMNAS ==================== */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ==================== BARRA LATERAL IZQUIERDA ==================== */
+.sidebar {
+  width: 295px;
+  min-width: 295px;
+  background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-logo-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.06);
+  padding: 3px;
+}
+
+.brand-badge-fallback {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: var(--navy-dark);
+  border: 2px solid var(--gold-ievv);
+  color: var(--gold-ievv);
+  font-weight: 800;
+  font-size: 0.9rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold-ievv);
+  font-weight: 700;
+}
+
+.brand-title {
+  display: block;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.back-portal-link {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 8px 10px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.back-portal-link:hover {
+  background-color: var(--teal-primary);
+  border-color: var(--teal-accent);
+  color: #ffffff;
+}
+
+/* ==================== ÁRBOL DE NAVEGACIÓN JERÁRQUICO ==================== */
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.module-group-title {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin-top: 8px;
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+/* Nivel 1 desplegable: PIB */
+.group-toggle-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.group-toggle-btn:hover {
+  background-color: rgba(49, 151, 149, 0.28);
+}
+
+.subnav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 6px;
+  margin-top: 4px;
+}
+
+.subnav-list.collapsed {
+  display: none;
+}
+
+.nav-item-btn {
+  width: 100%;
+  background: transparent;
+  color: #cbd5e1;
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 7px 10px;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.32;
+  transition: all 0.15s ease;
+}
+
+.nav-item-btn:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.nav-item-btn.active {
+  background-color: var(--teal-primary);
+  border-left-color: var(--gold-ievv);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.nav-item-parent {
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-top: 4px;
+}
+
+.nested-subgroup-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 12px;
+  border-left: 1px dashed rgba(255, 255, 255, 0.2);
+  margin-left: 6px;
+}
+
+.sidebar-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+/* ==================== PANEL DERECHO Y ENCABEZADO ==================== */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 22px 36px;
+}
+
+.top-header-bar {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-title-group h1 {
+  font-size: 1.12rem;
+  color: var(--navy-dark);
+  font-weight: 800;
+}
+
+.header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.meta-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  background-color: #eef2f6;
+  color: var(--navy-mid);
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+}
+
+.meta-badge-accent {
+  background-color: #e6fffa;
+  color: #134e4a;
+  border-color: #99f6e4;
+}
+
+.kpi-toggle-btn {
+  background-color: var(--navy-mid);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kpi-toggle-btn:hover {
+  background-color: var(--teal-primary);
+}
+
+/* ==================== PANEL SUPERIOR COMPACTO DE TARJETAS ==================== */
+/* Se oculta suavemente al deslizar la página hacia abajo para dar amplitud a las gráficas */
+.kpi-panel-collapsible {
+  margin-top: 10px;
+  overflow: hidden;
+  max-height: 420px;
+  opacity: 1;
+  transition: max-height 0.28s ease, opacity 0.22s ease, margin-top 0.22s ease;
+}
+
+.kpi-panel-collapsible.is-hidden-on-scroll {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  pointer-events: none;
+}
+
+.kpi-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.15fr) minmax(420px, 2.2fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* Columna izquierda: 1 columna x 2 filas */
+.kpi-left-col {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+
+.kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kpi-card-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--navy-mid);
+  line-height: 1.25;
+}
+
+.kpi-card-value {
+  font-size: 1.22rem;
+  font-weight: 800;
+  margin: 2px 0;
+}
+
+.kpi-card-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.kpi-card.positive {
+  background-color: var(--pos-bg);
+  border-color: var(--pos-border);
+  color: var(--pos-text);
+}
+
+.kpi-card.negative {
+  background-color: var(--neg-bg);
+  border-color: var(--neg-border);
+  color: var(--neg-text);
+}
+
+/* Grilla derecha: 3 columnas x 2 filas */
+.kpi-right-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.q-mini-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.q-mini-card.principal {
+  border-width: 2px;
+}
+
+.q-mini-card.is-positive {
+  background-color: var(--pos-bg);
+  border-color: var(--pos-border);
+  color: var(--pos-text);
+}
+
+.q-mini-card.is-negative {
+  background-color: var(--neg-bg);
+  border-color: var(--neg-border);
+  color: var(--neg-text);
+}
+
+.q-mini-label {
+  font-size: 0.71rem;
+  font-weight: 600;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.q-mini-val {
+  font-size: 1.02rem;
+  font-weight: 800;
+  margin-top: 3px;
+}
+
+/* ==================== ÁREA DE CONTENIDO Y SECCIONES ==================== */
+.workspace-content {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-header-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--teal-primary);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header-card h2 {
+  font-size: 1.08rem;
+  color: var(--navy-dark);
+}
+
+.section-subtitle-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: #e6fffa;
+  color: var(--teal-primary);
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #b2f5ea;
+}
+
+/* ==================== PANEL DE CONTROLES (DESLIZADOR + CHECKBOXES) ==================== */
+.controls-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.slider-row label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  min-width: 200px;
+  accent-color: var(--teal-primary);
+  cursor: pointer;
+}
+
+.slider-range-readout {
+  font-size: 0.82rem;
+  font-weight: 700;
+  background-color: #f1f5f9;
+  color: var(--navy-mid);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 6px 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.series-checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--text-main);
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.series-checkbox-item input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--teal-primary);
+  cursor: pointer;
+}
+
+/* ==================== PILA VERTICAL DE GRÁFICAS (1 DEBAJO DE OTRA) ==================== */
+.charts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.chart-card {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.chart-card-header {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.chart-card-header h3 {
+  font-size: 0.98rem;
+  color: var(--navy-dark);
+  font-weight: 700;
+}
+
+/* Amplia altura y ancho completo para visualización cómoda */
+.chart-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 430px;
+}
+
+.chart-comment-box {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background-color: #f8fafc;
+  border-left: 3px solid var(--teal-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: var(--text-main);
+}
+
+.chart-comment-box strong {
+  display: block;
+  color: var(--navy-dark);
+  margin-bottom: 4px;
+}
+
+/* ==================== VISTA CONCEPTUAL: ENTENDIENDO EL PIB ==================== */
+.understanding-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.level-1-block {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.level-1-heading {
+  font-size: 1.12rem;
+  color: var(--navy-dark);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--teal-primary);
+}
+
+.level-2-heading {
+  font-size: 0.98rem;
+  color: var(--teal-primary);
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.level-3-heading {
+  font-size: 0.9rem;
+  color: var(--navy-mid);
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.level-body-text {
+  font-size: 0.87rem;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+/* ==================== RESPONSIVIDAD (TABLETA Y CELULAR) ==================== */
+@media (max-width: 1024px) {
+  .kpi-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    position: static;
+  }
+
+  .kpi-right-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .chart-canvas-wrap {
+    height: 360px;
+  }
+}

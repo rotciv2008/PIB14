@@ -1,0 +1,22 @@
+# 1. Concepto fundamental del PIB
+## 1.1. ¿Qué mide el Producto Interno Bruto?
+### 1.1.1. Producción final dentro del territorio económico
+Explica qué se contabiliza y por qué se evita la doble contabilidad de bienes intermedios.
+### 1.1.2. PIB real (constante) vs. PIB nominal
+Explica cómo el PIB real aísla el efecto de los precios (series encadenadas de volumen, referencia 2015).
+
+# 2. Enfoque del gasto y componentes
+## 2.1. Ecuación básica del gasto
+### 2.1.1. Consumo, inversión y sector externo
+Detalla el papel del gasto de consumo final, la formación bruta de capital y las exportaciones netas.
+## 2.2. Lectura de pesos (%) y variaciones anuales
+### 2.2.1. Cómo interpretar el peso en el total
+Explica cómo cada rubro aporta a la estructura del PIB o del gasto de los hogares.
+
+# 3. Series anuales y trimestrales del DANE
+## 3.1. Dinámica anual y ciclos presidenciales
+### 3.1.1. Lectura de largo plazo (2005 en adelante)
+Explica cómo analizar trayectorias anuales y cambios de ritmo económico.
+## 3.2. Dinámica trimestral y comparaciones interanuales
+### 3.2.1. Comparación frente al mismo trimestre del año anterior
+Explica por qué se compara cada trimestre contra el mismo trimestre de años previos.
